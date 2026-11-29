@@ -84,7 +84,7 @@
                 
                 let i = JSON.parse(item)
                 let temp=i.result.uplink_message.decoded_payload.temperature
-                if(temp && temp <40)
+                if(temp && (temp <40))
                 {
                     let read= temp?temp[dataset.label]:NaN
                     dataset.data.push(read)
