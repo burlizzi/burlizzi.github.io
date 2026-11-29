@@ -87,8 +87,8 @@
                 if(temp)
                 {
                     let read= temp?temp[dataset.label]:NaN
-                    if(read<40)
-                       dataset.data.push(read)
+                    
+                       dataset.data.push((read<40 && read>0)?read:NaN)
     
                 }
             }
