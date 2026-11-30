@@ -2,6 +2,7 @@
 <div>
     <table id="tab"></table>
     <canvas id="myChart"></canvas>
+    <canvas id="myChart4"></canvas>
     <canvas id="myChart3"></canvas>
     <canvas id="myChart2"></canvas>
   </div>
@@ -23,6 +24,8 @@
     function (text) {
         let labels = [];
         let datasets=[]
+        let labels4 = [];
+        let datasets4=[]
         let datasets2=[
         {
                             type: 'line',
@@ -169,7 +172,7 @@
                             label: bridge.gateway_ids.eui,
                             data: new Array(datasets2[0].data.length).fill(NaN),
                             showLine:false,
-                            yAxisID: 'y1',
+                            //yAxisID: 'y1',
                             pointRadius: 5
                         }
                         datasets2.push(found)
@@ -190,7 +193,7 @@
                 for (var s in i.result.uplink_message.decoded_payload.status)
                 {
                     bla=bla-0.1
-                    let found = datasets.find((element) => element.label==s);
+                    let found = datasets4.find((element) => element.label==s);
                     if (!found)
                     {
                         found={
@@ -200,7 +203,7 @@
                             showLine:false,
                             pointRadius: 5
                         }
-                        datasets.push(found)
+                        datasets4.push(found)
                     }
                     let value=i.result.uplink_message.decoded_payload.status[s]
                     let ok=value=="ALARM"?bla:NaN
@@ -213,6 +216,10 @@
         datasets:datasets
         };
 
+        data4 = {
+        labels: labels,
+        datasets:datasets4
+        };
 
         const ctx = document.getElementById('myChart');
   
@@ -226,7 +233,43 @@
                 plugins: {
                 title: {
                     display: true,
-                    text: 'Temperature/Alarms'
+                    text: 'Temperature'
+                },
+                },
+                interaction: {
+                intersect: false,
+                },
+                scales: {
+                x: {
+                    type: 'time',
+                    display: true,
+                    title: {
+                    display: true
+                    }
+                },
+                y: {
+                    display: true,
+                    title: {
+                    display: true,
+                    text: '°C'
+                    },
+                }
+                }
+            }
+        });
+        const ctx4 = document.getElementById('myChart4');
+  
+        new Chart(ctx4, {
+            
+            data: data4,
+            options: {
+                type: 'scatter',
+
+                responsive: true,
+                plugins: {
+                title: {
+                    display: true,
+                    text: 'Alarms'
                 },
                 },
                 interaction: {
