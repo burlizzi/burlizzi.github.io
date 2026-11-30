@@ -2,6 +2,7 @@
 <div>
     <table id="tab"></table>
     <canvas id="myChart"></canvas>
+    <canvas id="myChart3"></canvas>
     <canvas id="myChart2"></canvas>
   </div>
   
@@ -52,6 +53,27 @@
                             yAxisID: 'y1',
                         },
                     ]
+        let datasets3=[
+                        {
+                            type: 'line',
+                            label: 'Battery',
+                            data: [],
+                            fill: false,
+                            cubicInterpolationMode: 'monotone',
+                            tension: 0.4,
+                            pointRadius: 1
+                        },
+                        {
+                            type: 'line',
+                            label: 'Power',
+                            data: [],
+                            fill: false,
+                            cubicInterpolationMode: 'monotone',
+                            tension: 0.4,
+                            yAxisID: 'y1',
+                            pointRadius: 1
+                        },
+                    ]
         let bla=15.0
         let readings=text.trimEnd("\n").split("\n")
         let count=0
@@ -59,8 +81,11 @@
             function (item) {
                 count=count+1
                 let i=JSON.parse(item)
-                if (i.result.uplink_message.decoded_payload.temperature)
-                    labels.push(new Date(i.result.received_at))
+                if (!i.result.uplink_message.decoded_payload)
+                    return
+                datasets3[0].data.push(i.result.uplink_message.decoded_payload.battery)
+                datasets3[1].data.push(i.result.uplink_message.decoded_payload.power)
+                labels.push(new Date(i.result.received_at))
                 for (var room in i.result.uplink_message.decoded_payload.temperature)
                 {
                     let found = datasets.find((element) => element.label==room);
@@ -83,6 +108,8 @@
             datasets.forEach(function(dataset){
                 
                 let i = JSON.parse(item)
+                if (!i.result.uplink_message.decoded_payload)
+                    return
                 let temp=i.result.uplink_message.decoded_payload.temperature
                 if(temp)
                 {
@@ -100,6 +127,9 @@
             function (item) {
                 count=count+1
                 let i=JSON.parse(item)
+                if (!i.result.uplink_message.decoded_payload)
+                    return
+
                 class avg {
                     constructor() {
                         this.sum=0
@@ -196,7 +226,7 @@
                 plugins: {
                 title: {
                     display: true,
-                    text: 'home status'
+                    text: 'Temperature/Alarms'
                 },
                 },
                 interaction: {
@@ -235,7 +265,7 @@
                 plugins: {
                 title: {
                     display: true,
-                    text: 'home status'
+                    text: 'Signals'
                 },
                 },
                 interaction: {
@@ -265,6 +295,51 @@
                 }
             }
         });
+        const ctx2 = document.getElementById('myChart3');
+        new Chart(ctx2, {
+            
+            data: {
+                labels: labels,
+                datasets:datasets3
+                },
+            options: {
+                type: 'scatter',
+
+                responsive: true,
+                plugins: {
+                title: {
+                    display: true,
+                    text: 'Power'
+                },
+                },
+                interaction: {
+                intersect: false,
+                },
+                scales: {
+                x: {
+                    type: 'time',
+                    display: true,
+                    title: {
+                    display: true
+                    }
+                },
+                y: {
+                    display: true,
+                    title: {
+                    display: true,
+                    text: '%'
+                    },
+                },
+                y1: {
+                    display: true,
+                    title: {
+                    display: true,
+                    text: 'W'
+                    },
+                }
+                }
+            }
+        });        
 
     }
 
