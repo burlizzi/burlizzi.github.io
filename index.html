@@ -87,7 +87,9 @@
                 if (!i.result.uplink_message.decoded_payload)
                     return
                 datasets3[0].data.push(i.result.uplink_message.decoded_payload.battery)
-                datasets3[1].data.push(i.result.uplink_message.decoded_payload.power)
+                if(power<30000){
+                   datasets3[1].data.push(i.result.uplink_message.decoded_payload.power)
+                }
                 labels.push(new Date(i.result.received_at))
                 for (var room in i.result.uplink_message.decoded_payload.temperature)
                 {
