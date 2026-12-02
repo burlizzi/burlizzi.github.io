@@ -87,7 +87,7 @@
                 if (!i.result.uplink_message.decoded_payload)
                     return
                 datasets3[0].data.push(i.result.uplink_message.decoded_payload.battery)
-                if(power<30000){
+                if(i.result.uplink_message.decoded_payload.power<30000){
                    datasets3[1].data.push(i.result.uplink_message.decoded_payload.power)
                 }
                 labels.push(new Date(i.result.received_at))
